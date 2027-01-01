@@ -49,7 +49,6 @@ export const validateToken = async (token: string) => {
   verifyToken(token);
 
   const user = await getUserByToken(token);
-  console.log("User found by token:", user);
   if (!user) {
     throw new AppError("Não autorizado", 401);
   }
