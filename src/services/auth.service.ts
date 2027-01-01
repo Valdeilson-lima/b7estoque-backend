@@ -1,0 +1,32 @@
+import { AppError } from "../utils/apperror";
+import { generateToken } from "../utils/jwt";
+import { verifyPassword } from "../utils/password";
+import { formatUser } from "../utils/user";
+import { getUserByEmail, updateUserToken } from "./user.service";
+
+export const login = async (email: string, password: string) => {
+  const user = await getUserByEmail(email);
+
+  if (!user) {
+    throw new AppError("Email ou senha inválidos", 401);
+  }
+
+  const isPasswordValid = await verifyPassword(password, user.password);
+
+  if (!isPasswordValid) {
+    throw new AppError("Email ou senha inválidos", 401);
+  }
+
+  const token = generateToken({
+    id: user.id,
+    email: user.email,
+    isAdmin: user.isAdmin,
+  });
+
+  await updateUserToken(user.id, token);
+
+  return {
+    token,
+    user: formatUser(user),
+  };
+};

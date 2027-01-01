@@ -48,5 +48,15 @@ export const getUserByEmail = async (email: string) => {
     return null;
   }
   // 2. Retornar o usuário encontrado ou null se não encontrado
-  return formatUser(user);
+  return user;
+};
+
+export const updateUserToken = async (userId: string, token: string | null) => {
+  await db
+    .update(users)
+    .set({
+      token,
+      updatedAt: new Date(),
+    })
+    .where(eq(users.id, userId));
 };
