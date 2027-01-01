@@ -1,6 +1,7 @@
 {
   "name": "b7estoque-backend",
   "version": "1.0.0",
+  "description": "API RESTful para gerenciamento e controle de estoque (produtos, categorias, usuários e movimentações), construída com Node.js, TypeScript, Express, Drizzle ORM e PostgreSQL.",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch --env-file=.env src/server.ts",
