@@ -4,7 +4,7 @@
   "description": "API RESTful para gerenciamento e controle de estoque (produtos, categorias, usuários e movimentações), construída com Node.js, TypeScript, Express, Drizzle ORM e PostgreSQL.",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "tsx watch --env-file=.env src/server.ts",
+    "dev": "tsx watch --include \"./src/**/*.ts\" --env-file=.env src/server.ts",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "start": "node --env-file=.env dist/server.js",

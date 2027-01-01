@@ -51,6 +51,22 @@ export const getUserByEmail = async (email: string) => {
   return user;
 };
 
+export const getUserByToken = async (token: string) => {
+  const result = await db
+    .select()
+    .from(users)
+    .where(eq(users.token, token))
+    .limit(1)
+    .execute();
+
+  const user = result[0];
+  if (!user || user.deletedAt) {
+    return null;
+  }
+
+  return user;
+};
+
 export const updateUserToken = async (userId: string, token: string | null) => {
   await db
     .update(users)

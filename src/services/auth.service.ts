@@ -2,7 +2,11 @@ import { AppError } from "../utils/apperror";
 import { generateToken } from "../utils/jwt";
 import { verifyPassword } from "../utils/password";
 import { formatUser } from "../utils/user";
-import { getUserByEmail, updateUserToken } from "./user.service";
+import {
+  getUserByEmail,
+  getUserByToken,
+  updateUserToken,
+} from "./user.service";
 
 export const login = async (email: string, password: string) => {
   const user = await getUserByEmail(email);
@@ -29,4 +33,14 @@ export const login = async (email: string, password: string) => {
     token,
     user: formatUser(user),
   };
+};
+
+export const logout = async (token: string) => {
+  const user = await getUserByToken(token);
+
+  if (!user) {
+    throw new AppError("Token inválido", 401);
+  }
+
+  await updateUserToken(user.id, null);
 };
