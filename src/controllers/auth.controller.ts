@@ -19,10 +19,18 @@ export const logout = async (req: Request, res: Response) => {
     : undefined;
 
   if (!token) {
-    return res.status(401).json({ message: "Token não fornecido" });
+    throw new AppError("Token não fornecido", 401);
   }
 
   await authService.logout(token);
 
   res.status(200).json({ message: "Logout realizado com sucesso" });
+};
+
+export const getMe = async (req: Request, res: Response) => {
+  if (!req.user) {
+    throw new AppError("Não autorizado", 401);
+  }
+
+  res.status(200).json({ data: req.user });
 };

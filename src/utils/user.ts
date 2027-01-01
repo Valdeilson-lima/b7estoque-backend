@@ -8,3 +8,5 @@ export const formatUser = (user: User) => {
   }
   return formattedUser;
 };
+
+export type FormattedUser = ReturnType<typeof formatUser>;

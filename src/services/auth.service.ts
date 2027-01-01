@@ -1,5 +1,5 @@
 import { AppError } from "../utils/apperror";
-import { generateToken } from "../utils/jwt";
+import { generateToken, verifyToken } from "../utils/jwt";
 import { verifyPassword } from "../utils/password";
 import { formatUser } from "../utils/user";
 import {
@@ -43,4 +43,16 @@ export const logout = async (token: string) => {
   }
 
   await updateUserToken(user.id, null);
+};
+
+export const validateToken = async (token: string) => {
+  verifyToken(token);
+
+  const user = await getUserByToken(token);
+  console.log("User found by token:", user);
+  if (!user) {
+    throw new AppError("Não autorizado", 401);
+  }
+
+  return formatUser(user);
 };
